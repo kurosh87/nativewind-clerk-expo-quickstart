@@ -133,7 +133,7 @@ export default function OneTimePasswordScreen() {
       });
       if (attempt?.status === 'complete') {
         await setActive?.({ session: attempt.createdSessionId });
-        router.replace('/home');
+        router.replace('/(tabs)/home');
         return;
       }
       showAlert('Additional steps are required to finish signing in.');

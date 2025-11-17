@@ -1,5 +1,6 @@
 import { SignedIn, SignedOut, useUser } from "@clerk/clerk-expo";
 import { Link } from "expo-router";
+import type { ReactNode } from "react";
 import { Linking, ScrollView, View } from "react-native";
 
 import { Button } from "@/components/nativewindui/Button";
@@ -93,7 +94,7 @@ type HeaderCardProps = {
   heading: string;
   subheading: string;
   description: string;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 function HeaderCard({ heading, subheading, description, children }: HeaderCardProps) {

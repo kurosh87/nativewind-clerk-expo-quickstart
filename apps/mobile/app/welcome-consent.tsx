@@ -22,7 +22,7 @@ export default function WelcomeConsentScreen() {
   const handleContinue = useCallback(async () => {
     setSubmitting(true);
     await setConsentAccepted();
-    router.replace(isSignedIn ? "/home" : "/auth");
+    router.replace(isSignedIn ? "/(tabs)/home" : "/auth");
   }, [isSignedIn, router]);
 
   return (

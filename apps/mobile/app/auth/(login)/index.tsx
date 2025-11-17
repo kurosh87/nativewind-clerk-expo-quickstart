@@ -62,7 +62,7 @@ export default function LoginScreen() {
       });
       if (signInAttempt?.status === 'complete') {
         await setActive?.({ session: signInAttempt.createdSessionId });
-        router.replace('/home');
+        router.replace('/(tabs)/home');
         return;
       }
       if (signInAttempt?.status === 'needs_second_factor') {

@@ -38,7 +38,7 @@ export default function Index() {
 
   const nextRoute = hasConsent
     ? isSignedIn
-      ? "/home"
+      ? "/(tabs)/home"
       : "/auth"
     : "/welcome-consent";
 

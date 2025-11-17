@@ -7,7 +7,7 @@ import { ThemeProvider as NavThemeProvider } from "@react-navigation/native";
 import * as Device from "expo-device";
 import { Link, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { Platform, Pressable } from "react-native";
+import { Platform, Pressable, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { PortalHost } from "@rn-primitives/portal";
@@ -54,8 +54,9 @@ export default function RootLayout() {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <NavThemeProvider value={NAV_THEME[colorScheme]}>
             <Stack>
-              <Stack.Screen name="index" options={INDEX_OPTIONS} />
-              <Stack.Screen name="home" options={{ headerShown: false }} />
+              <Stack.Screen name="index" options={APP_HEADER_OPTIONS} />
+              <Stack.Screen name="(tabs)" options={APP_HEADER_OPTIONS} />
+              <Stack.Screen name="settings" options={{ headerShown: false }} />
               <Stack.Screen
                 name="welcome-consent"
                 options={{ headerShown: false }}
@@ -72,16 +73,25 @@ export default function RootLayout() {
   );
 }
 
-const INDEX_OPTIONS = {
+const APP_HEADER_OPTIONS = {
   headerLargeTitle: true,
   headerTransparent: isIos26,
   title: "NativewindUI",
-  headerRight: () => <SettingsIcon />,
+  headerRight: () => <HeaderActions />,
 } as const;
+
+function HeaderActions() {
+  return (
+    <View className={cn("flex-row items-center gap-3", isIos26 && "pr-1.5")}>
+      <ThemeToggle />
+      <SettingsIcon />
+    </View>
+  );
+}
 
 function SettingsIcon() {
   return (
-    <Link href="/modal" asChild>
+    <Link href="/settings" asChild>
       <Pressable
         className={cn("opacity-80 active:opacity-50", isIos26 && "px-1.5")}
       >

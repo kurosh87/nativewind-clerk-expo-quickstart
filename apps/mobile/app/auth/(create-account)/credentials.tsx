@@ -122,7 +122,7 @@ export default function CredentialsScreen() {
       });
       if (result?.status === 'complete') {
         await setActive?.({ session: result.createdSessionId });
-        router.replace('/home');
+        router.replace('/(tabs)/home');
         return;
       }
       setError('Additional steps are required to complete sign up.');
