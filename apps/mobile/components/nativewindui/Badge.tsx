@@ -15,10 +15,10 @@ export function Badge({ children, className, ...props }: BadgeProps) {
     <View
       className={cn(
         'min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-secondary px-1.5',
-        className,
+        className
       )}
       {...props}>
-      <Text variant="caption2" className="text-secondary-foreground text-center">
+      <Text variant="caption2" className="text-center text-secondary-foreground">
         {children}
       </Text>
     </View>

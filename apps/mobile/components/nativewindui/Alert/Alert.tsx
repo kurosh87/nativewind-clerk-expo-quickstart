@@ -102,7 +102,7 @@ function Alert({
                 style={typeof materialWidth === 'number' ? { width: materialWidth } : undefined}
                 entering={FadeInDown}
                 exiting={FadeOutDown}
-                className="bg-card min-w-72 max-w-xl rounded-3xl p-6 pt-7 shadow-xl">
+                className="min-w-72 max-w-xl rounded-3xl bg-card p-6 pt-7 shadow-xl">
                 {!!materialIcon && (
                   <View className="items-center pb-4">
                     <Icon
@@ -210,7 +210,7 @@ function Alert({
                                     : text
                                 );
                               }}>
-                              <Text className="text-primary text-[14px]  font-medium">
+                              <Text className="text-[14px] font-medium  text-primary">
                                 {button.text}
                               </Text>
                             </Button>
@@ -234,7 +234,7 @@ function Alert({
                                     : text
                                 );
                               }}>
-                              <Text className="text-foreground text-[14px]  font-medium">
+                              <Text className="text-[14px] font-medium  text-foreground">
                                 {button.text}
                               </Text>
                             </Button>
@@ -254,7 +254,7 @@ function Alert({
                                 prompt?.type === 'login-password' ? { login: text, password } : text
                               );
                             }}>
-                            <Text className="text-primary text-[14px]  font-medium">
+                            <Text className="text-[14px] font-medium  text-primary">
                               {button.text}
                             </Text>
                           </Button>

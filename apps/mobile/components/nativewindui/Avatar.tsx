@@ -1,10 +1,10 @@
-import type { ImageProps, ViewProps } from "react-native";
-import { Image, View } from "react-native";
-import type { ReactNode } from "react";
-import { createContext, useContext, useMemo, useState } from "react";
+import type { ImageProps, ViewProps } from 'react-native';
+import { Image, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState } from 'react';
 
-import { Text } from "@/components/nativewindui/Text";
-import { cn } from "@/lib/cn";
+import { Text } from '@/components/nativewindui/Text';
+import { cn } from '@/lib/cn';
 
 type AvatarContextValue = {
   isImageLoaded: boolean;
@@ -26,18 +26,17 @@ function Avatar({ className, children, ...props }: AvatarProps) {
       isImageLoaded,
       setImageLoaded,
     }),
-    [isImageLoaded],
+    [isImageLoaded]
   );
 
   return (
     <AvatarContext.Provider value={value}>
       <View
         className={cn(
-          "h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-muted",
-          className,
+          'h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-muted',
+          className
         )}
-        {...props}
-      >
+        {...props}>
         {children}
       </View>
     </AvatarContext.Provider>
@@ -52,7 +51,7 @@ function AvatarImage({ className, onLoadEnd, ...props }: AvatarImageProps) {
   const context = useContext(AvatarContext);
   return (
     <Image
-      className={cn("h-full w-full", className)}
+      className={cn('h-full w-full', className)}
       onLoadEnd={(event) => {
         context?.setImageLoaded(true);
         onLoadEnd?.(event);
@@ -74,11 +73,10 @@ function AvatarFallback({ className, children, ...props }: AvatarFallbackProps) 
   }
   return (
     <View
-      className={cn("absolute inset-0 items-center justify-center", className)}
+      className={cn('absolute inset-0 items-center justify-center', className)}
       pointerEvents="none"
-      {...props}
-    >
-      <Text className="text-card-foreground font-semibold">{children}</Text>
+      {...props}>
+      <Text className="font-semibold text-card-foreground">{children}</Text>
     </View>
   );
 }

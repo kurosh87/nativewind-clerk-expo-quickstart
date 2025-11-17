@@ -79,7 +79,7 @@ export default function InfoScreen() {
                 {Platform.select({ ios: "What's your name?", default: 'Create your account' })}
               </Text>
               {Platform.OS !== 'ios' && (
-                <Text className="ios:text-sm text-muted-foreground text-center">Welcome back!</Text>
+                <Text className="ios:text-sm text-center text-muted-foreground">Welcome back!</Text>
               )}
             </View>
             <View className="ios:pt-4 pt-6">
@@ -138,7 +138,7 @@ export default function InfoScreen() {
             <View className="flex-row justify-between py-4 pl-6 pr-8">
               <Link href="/auth/(login)" asChild replace>
                 <Button variant="plain" className="px-2">
-                  <Text className="text-primary text-sm">Already have an account?</Text>
+                  <Text className="text-sm text-primary">Already have an account?</Text>
                 </Button>
               </Link>
               <Button
@@ -158,7 +158,7 @@ export default function InfoScreen() {
         {Platform.OS === 'ios' && (
           <Link href="/auth/(login)" asChild replace>
             <Button variant="plain">
-              <Text className="text-primary text-sm">Already have an account?</Text>
+              <Text className="text-sm text-primary">Already have an account?</Text>
             </Button>
           </Link>
         )}

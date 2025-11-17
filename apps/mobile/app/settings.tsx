@@ -1,23 +1,23 @@
-import { router } from "expo-router";
-import { Platform, Pressable, ScrollView, View } from "react-native";
-import Animated, { FadeInUp } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { ReactNode } from "react";
+import { router } from 'expo-router';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
+import Animated, { FadeInUp } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import type { ReactNode } from 'react';
 
 import {
   AdaptiveSearchHeader,
   isLiquidGlassSupported,
-} from "@/components/nativewindui/AdaptiveSearchHeader";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/nativewindui/Avatar";
-import { Button } from "@/components/nativewindui/Button";
-import { Icon } from "@/components/nativewindui/Icon";
-import type { IconProps } from "@/components/nativewindui/Icon/types";
-import { LargeTitleHeader } from "@/components/nativewindui/LargeTitleHeader";
-import { List, ListSectionHeader } from "@/components/nativewindui/List";
-import type { ListRenderItemInfo } from "@/components/nativewindui/List";
-import { Text } from "@/components/nativewindui/Text";
-import { cn } from "@/lib/cn";
-import { useColorScheme } from "@/lib/useColorScheme";
+} from '@/components/nativewindui/AdaptiveSearchHeader';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/nativewindui/Avatar';
+import { Button } from '@/components/nativewindui/Button';
+import { Icon } from '@/components/nativewindui/Icon';
+import type { IconProps } from '@/components/nativewindui/Icon/types';
+import { LargeTitleHeader } from '@/components/nativewindui/LargeTitleHeader';
+import { List, ListSectionHeader } from '@/components/nativewindui/List';
+import type { ListRenderItemInfo } from '@/components/nativewindui/List';
+import { Text } from '@/components/nativewindui/Text';
+import { cn } from '@/lib/cn';
+import { useColorScheme } from '@/lib/useColorScheme';
 
 type SettingsListItem =
   | {
@@ -35,7 +35,7 @@ export default function SettingsScreen() {
 
   return (
     <>
-      {Platform.OS === "ios" && (
+      {Platform.OS === 'ios' && (
         <LargeTitleHeader
           title="Settings"
           backgroundColor="transparent"
@@ -43,16 +43,14 @@ export default function SettingsScreen() {
           rightView={() => (
             <Pressable
               onPress={() => {
-                router.push("/profile");
-              }}
-            >
+                router.push('/profile');
+              }}>
               <Avatar
                 alt="NativewindUI's avatar"
-                className={cn("h-8 w-8", isLiquidGlassSupported && "h-9 w-9")}
-              >
+                className={cn('h-8 w-8', isLiquidGlassSupported && 'h-9 w-9')}>
                 <AvatarImage
                   source={{
-                    uri: "https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg",
+                    uri: 'https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg',
                   }}
                 />
                 <AvatarFallback>
@@ -66,10 +64,9 @@ export default function SettingsScreen() {
               <ScrollView
                 contentInsetAdjustmentBehavior="automatic"
                 className={cn(
-                  "flex-1",
-                  Platform.OS === "ios" && "bg-background dark:bg-background",
-                )}
-              >
+                  'flex-1',
+                  Platform.OS === 'ios' && 'bg-background dark:bg-background'
+                )}>
                 <Animated.View entering={FadeInUp.delay(150)}>
                   <SearchContent />
                 </Animated.View>
@@ -97,22 +94,22 @@ export default function SettingsScreen() {
 }
 
 function renderItem<T extends SettingsListItem>(info: ListRenderItemInfo<T>) {
-  if (info.item === "material-top-header") {
+  if (info.item === 'material-top-header') {
     return <MaterialTopHeader />;
   }
-  if (info.item === "material-search-header") {
+  if (info.item === 'material-search-header') {
     return (
       <AdaptiveSearchHeader
         materialUseSafeAreaTop={false}
         searchBar={{
-          placeholder: "Search Settings",
+          placeholder: 'Search Settings',
           content: <SearchContent />,
         }}
       />
     );
   }
 
-  if (typeof info.item === "string") {
+  if (typeof info.item === 'string') {
     return <ListSectionHeader {...info} />;
   }
 
@@ -121,12 +118,11 @@ function renderItem<T extends SettingsListItem>(info: ListRenderItemInfo<T>) {
       size="lg"
       variant="plain"
       className="ios:gap-3 ios:px-6 justify-start px-8 py-5"
-      onPress={() => {}}
-    >
+      onPress={() => {}}>
       {info.item.leftView}
       <View className="flex-1">
         <Text className="pl-4 text-xl font-normal">{info.item.title}</Text>
-        <Text className="text-muted-foreground pl-4 text-base font-normal">
+        <Text className="pl-4 text-base font-normal text-muted-foreground">
           {info.item.subTitle}
         </Text>
       </View>
@@ -134,7 +130,7 @@ function renderItem<T extends SettingsListItem>(info: ListRenderItemInfo<T>) {
   );
 }
 
-function IconView({ name }: { name: NonNullable<IconProps["name"]> }) {
+function IconView({ name }: { name: NonNullable<IconProps['name']> }) {
   const { colors } = useColorScheme();
   return (
     <View>
@@ -153,13 +149,12 @@ function MaterialTopHeader() {
       <View className="items-end">
         <Pressable
           onPress={() => {
-            router.push("/profile");
-          }}
-        >
+            router.push('/profile');
+          }}>
           <Avatar alt="Your Name's avatar" className="h-12 w-12">
             <AvatarImage
               source={{
-                uri: "https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg",
+                uri: 'https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg',
               }}
             />
             <AvatarFallback>
@@ -185,78 +180,78 @@ function SearchContent() {
 }
 
 function keyExtractor(item: SettingsListItem) {
-  return typeof item === "string" ? item : item.id;
+  return typeof item === 'string' ? item : item.id;
 }
 
 const DATA: SettingsListItem[] = [
   ...(Platform.select<SettingsListItem[]>({
     ios: [],
-    default: ["material-top-header", "material-search-header"],
+    default: ['material-top-header', 'material-search-header'],
   }) ?? []),
   {
-    id: "4",
-    title: "Wi-Fi",
+    id: '4',
+    title: 'Wi-Fi',
     leftView: <IconView name="wifi" />,
-    subTitle: "Network & Security",
+    subTitle: 'Network & Security',
   },
   {
-    id: "5",
-    title: "Play Station",
+    id: '5',
+    title: 'Play Station',
     leftView: <IconView name="playstation.logo" />,
-    subTitle: "Connected Devices",
+    subTitle: 'Connected Devices',
   },
   {
-    id: "6",
-    title: "Gift Cards",
+    id: '6',
+    title: 'Gift Cards',
     leftView: <IconView name="giftcard" />,
-    subTitle: "Redeem & Balance",
+    subTitle: 'Redeem & Balance',
   },
   {
-    id: "7",
-    title: "Locations",
+    id: '7',
+    title: 'Locations',
     leftView: <IconView name="map" />,
-    subTitle: "Privacy & Security",
+    subTitle: 'Privacy & Security',
   },
   {
-    id: "8",
-    title: "Notifications",
+    id: '8',
+    title: 'Notifications',
     leftView: <IconView name="bell" />,
-    subTitle: "Alerts & Sounds",
+    subTitle: 'Alerts & Sounds',
   },
   {
-    id: "9",
-    title: "Focus",
+    id: '9',
+    title: 'Focus',
     leftView: <IconView name="moon.stars" />,
-    subTitle: "Do Not Disturb & Focus",
+    subTitle: 'Do Not Disturb & Focus',
   },
   {
-    id: "10",
-    title: "Screen Time",
+    id: '10',
+    title: 'Screen Time',
     leftView: <IconView name="stopwatch" />,
-    subTitle: "App Limits & Content & Privacy Restrictions",
+    subTitle: 'App Limits & Content & Privacy Restrictions',
   },
   {
-    id: "11",
-    title: "General",
+    id: '11',
+    title: 'General',
     leftView: <IconView name="gearshape" />,
-    subTitle: "Language & Region, Profiles, Device Management",
+    subTitle: 'Language & Region, Profiles, Device Management',
   },
   {
-    id: "12",
-    title: "Game Center",
+    id: '12',
+    title: 'Game Center',
     leftView: <IconView name="gamecontroller" />,
-    subTitle: "Google Play Settings",
+    subTitle: 'Google Play Settings',
   },
   {
-    id: "13",
-    title: "Accessibility",
+    id: '13',
+    title: 'Accessibility',
     leftView: <IconView name="accessibility" />,
-    subTitle: "Vision, Hearing, Physical & Motor Skills, Learning & Literacy",
+    subTitle: 'Vision, Hearing, Physical & Motor Skills, Learning & Literacy',
   },
   {
-    id: "14",
-    title: "Artificial Intelligence",
+    id: '14',
+    title: 'Artificial Intelligence',
     leftView: <IconView name="sparkle" />,
-    subTitle: "Search, QuickType, Handoff, Spotlight Suggestions",
+    subTitle: 'Search, QuickType, Handoff, Spotlight Suggestions',
   },
 ];

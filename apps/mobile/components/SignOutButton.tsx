@@ -1,8 +1,8 @@
-import { useClerk } from "@clerk/clerk-expo";
-import { useRouter } from "expo-router";
+import { useClerk } from '@clerk/clerk-expo';
+import { useRouter } from 'expo-router';
 
-import { Button } from "@/components/nativewindui/Button";
-import { Text } from "@/components/nativewindui/Text";
+import { Button } from '@/components/nativewindui/Button';
+import { Text } from '@/components/nativewindui/Text';
 
 export function SignOutButton() {
   const router = useRouter();
@@ -11,9 +11,9 @@ export function SignOutButton() {
   const handleSignOut = async () => {
     try {
       await signOut();
-      router.replace("/auth");
+      router.replace('/auth');
     } catch (error) {
-      console.error("Unable to sign out", error);
+      console.error('Unable to sign out', error);
     }
   };
 

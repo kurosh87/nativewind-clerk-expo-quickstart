@@ -49,6 +49,15 @@ export default function TabsLayout() {
           },
         }}
       />
+      <Tabs.Screen
+        name="chat"
+        options={{
+          title: 'AI',
+          tabBarIcon({ focused }) {
+            return <Icon name={focused ? 'ellipsis.bubble.fill' : 'ellipsis.bubble'} size={26} />;
+          },
+        }}
+      />
     </Tabs>
   );
 }
@@ -62,6 +71,7 @@ const TAB_ICONS = {
   home: 'home-variant',
   discover: 'star',
   capture: 'camera',
+  chat: 'chat-processing',
 } as const;
 
 function MaterialTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
@@ -70,7 +80,7 @@ function MaterialTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   return (
     <View
       style={{ paddingBottom: insets.bottom + 12 }}
-      className="border-t-border/25 bg-card flex-row border-t pb-4 pt-3 dark:border-t-0">
+      className="border-t-border/25 flex-row border-t bg-card pb-4 pt-3 dark:border-t-0">
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key];
         const label =
@@ -167,9 +177,7 @@ function MaterialTabItem({
             name="questionmark"
             color={isFocused ? colors.foreground : colors.grey2}
           />
-          {!!badge && (
-            <Badge className="absolute -right-2 -top-1">{badge}</Badge>
-          )}
+          {!!badge && <Badge className="absolute -right-2 -top-1">{badge}</Badge>}
         </View>
       </View>
       <Text variant="caption2" className={cn('pt-1', !isFocused && 'text-muted-foreground')}>

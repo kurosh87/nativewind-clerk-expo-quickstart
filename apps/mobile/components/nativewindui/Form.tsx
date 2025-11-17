@@ -66,7 +66,7 @@ function FormSection({
       {Platform.OS === 'ios' && !!ios?.title && (
         <Text
           variant="footnote"
-          className={cn('text-muted-foreground pb-1 pl-3 uppercase', ios?.titleClassName)}>
+          className={cn('pb-1 pl-3 uppercase text-muted-foreground', ios?.titleClassName)}>
           {ios.title}
         </Text>
       )}
@@ -86,12 +86,12 @@ function FormSection({
             className
           )}
           style={style}
-          children={children}
-          {...props}
-        />
+          {...props}>
+          {children}
+        </View>
         {!!footnote && (
           <Text
-            className={cn('ios:pl-3 ios:pt-1 text-muted-foreground pl-3 pt-0.5', footnoteClassName)}
+            className={cn('ios:pl-3 ios:pt-1 pl-3 pt-0.5 text-muted-foreground', footnoteClassName)}
             variant="footnote">
             {footnote}
           </Text>
@@ -114,7 +114,7 @@ function FormItem({
     <>
       <View className={cn('ios:pr-1', className)} {...props} />
       {Platform.OS === 'ios' && !isLast && (
-        <View className={cn('bg-border ml-2 h-px w-full', iosSeparatorClassName)} />
+        <View className={cn('ml-2 h-px w-full bg-border', iosSeparatorClassName)} />
       )}
     </>
   );

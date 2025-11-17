@@ -2,10 +2,7 @@ import { useSignIn } from '@clerk/clerk-expo';
 import { Stack, router } from 'expo-router';
 import * as React from 'react';
 import { Platform, View } from 'react-native';
-import {
-  KeyboardAwareScrollView,
-  KeyboardStickyView,
-} from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView, KeyboardStickyView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppLogo } from '@/components/AppLogo';
@@ -69,11 +66,11 @@ export default function ForgotPasswordScreen() {
           <View className="items-center pb-1">
             <AppLogo size={Platform.select({ ios: 64, default: 48 }) ?? 48} />
             <Text variant="title1" className="ios:font-bold pb-1 pt-4 text-center">
-              {Platform.select({ ios: "What's your email?", default: 'Forgot password' })}
+              {Platform.select({ ios: 'What&apos;s your email?', default: 'Forgot password' })}
             </Text>
             {Platform.OS !== 'ios' && (
-              <Text className="ios:text-sm text-muted-foreground text-center">
-                What's your email?
+              <Text className="ios:text-sm text-center text-muted-foreground">
+                What&apos;s your email?
               </Text>
             )}
           </View>
@@ -118,7 +115,7 @@ export default function ForgotPasswordScreen() {
               onPress={() => {
                 router.replace('/auth/(create-account)');
               }}>
-              <Text className="text-primary text-sm">Create Account</Text>
+              <Text className="text-sm text-primary">Create Account</Text>
             </Button>
             <Button onPress={submitReset} disabled={submitting}>
               <Text className="text-sm">{submitting ? 'Sending…' : 'Submit'}</Text>

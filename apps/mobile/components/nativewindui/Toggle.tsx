@@ -14,11 +14,7 @@ export function Toggle({ value, onValueChange, ...props }: ToggleProps) {
       onValueChange={onValueChange}
       trackColor={{ false: colors.muted, true: colors.primary }}
       thumbColor={
-        Platform.OS === 'android'
-          ? value
-            ? colors.primaryForeground
-            : colors.card
-          : undefined
+        Platform.OS === 'android' ? (value ? colors.primaryForeground : colors.card) : undefined
       }
       ios_backgroundColor={colors.muted}
       {...props}

@@ -189,7 +189,7 @@ export default function OneTimePasswordScreen() {
           <Animated.View className="flex-row justify-center gap-0.5">
             <Animated.View layout={Platform.select({ ios: LinearTransition })}>
               <Text variant="caption1" className="text-center font-medium opacity-70">
-                Didn't receive the code?{' '}
+                Didn&rsquo;t receive the code?{' '}
               </Text>
             </Animated.View>
             {countdown > 0 ? (
@@ -314,7 +314,7 @@ function OTPField({
       textContentType="oneTimeCode"
       containerClassName={cn(
         'flex-1 ios:bg-background ios:shadow-sm ios:shadow-muted/40 ios:border ios:border-border ios:rounded-lg',
-        isFocused && 'ios:border-primary border-primary',
+        isFocused && 'ios:border-primary border-primary'
       )}
       className="bg-card/80 ios:rounded-lg pr-2.5 text-center"
       clearButtonMode="never"

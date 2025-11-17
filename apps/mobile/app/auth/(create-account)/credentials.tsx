@@ -151,7 +151,7 @@ export default function CredentialsScreen() {
                 {Platform.select({ ios: 'Set up your credentials', default: 'Create Account' })}
               </Text>
               {Platform.OS !== 'ios' && (
-                <Text className="ios:text-sm text-muted-foreground text-center">
+                <Text className="ios:text-sm text-center text-muted-foreground">
                   Set up your credentials
                 </Text>
               )}

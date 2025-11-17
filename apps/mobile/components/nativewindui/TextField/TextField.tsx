@@ -121,7 +121,7 @@ function TextField({
             ref={inputRef}
             editable={editable}
             className={cn(
-              'text-foreground flex-1 rounded py-3 pl-2.5 text-[17px] dark:placeholder:text-white/30',
+              'flex-1 rounded py-3 pl-2.5 text-[17px] text-foreground dark:placeholder:text-white/30',
               materialVariant === 'filled' && !!label && 'pb-2 pt-5',
               className
             )}
