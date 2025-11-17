@@ -1,4 +1,5 @@
-import { Platform, ScrollView, View } from "react-native";
+import { router } from "expo-router";
+import { Platform, Pressable, ScrollView, View } from "react-native";
 import Animated, { FadeInUp } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { ReactNode } from "react";
@@ -40,19 +41,25 @@ export default function SettingsScreen() {
           backgroundColor="transparent"
           iosBackButtonTitle="Back"
           rightView={() => (
-            <Avatar
-              alt="NativewindUI's avatar"
-              className={cn("h-8 w-8", isLiquidGlassSupported && "h-9 w-9")}
+            <Pressable
+              onPress={() => {
+                router.push("/profile");
+              }}
             >
-              <AvatarImage
-                source={{
-                  uri: "https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg",
-                }}
-              />
-              <AvatarFallback>
-                <Text>NU</Text>
-              </AvatarFallback>
-            </Avatar>
+              <Avatar
+                alt="NativewindUI's avatar"
+                className={cn("h-8 w-8", isLiquidGlassSupported && "h-9 w-9")}
+              >
+                <AvatarImage
+                  source={{
+                    uri: "https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg",
+                  }}
+                />
+                <AvatarFallback>
+                  <Text>NU</Text>
+                </AvatarFallback>
+              </Avatar>
+            </Pressable>
           )}
           searchBar={{
             content: (
@@ -144,16 +151,22 @@ function MaterialTopHeader() {
   return (
     <View className="gap-2 px-5 pb-5 pt-10">
       <View className="items-end">
-        <Avatar alt="Your Name's avatar" className="h-12 w-12">
-          <AvatarImage
-            source={{
-              uri: "https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg",
-            }}
-          />
-          <AvatarFallback>
-            <Text>NU</Text>
-          </AvatarFallback>
-        </Avatar>
+        <Pressable
+          onPress={() => {
+            router.push("/profile");
+          }}
+        >
+          <Avatar alt="Your Name's avatar" className="h-12 w-12">
+            <AvatarImage
+              source={{
+                uri: "https://pbs.twimg.com/profile_images/1782428433898708992/1voyv4_A_400x400.jpg",
+              }}
+            />
+            <AvatarFallback>
+              <Text>NU</Text>
+            </AvatarFallback>
+          </Avatar>
+        </Pressable>
       </View>
       <View>
         <Text variant="largeTitle">Settings</Text>
